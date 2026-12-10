@@ -33,6 +33,46 @@ function GoalForm({
       },
     },
   );
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)}>
+      <div className="form-group">
+        <label htmlFor="languageId">Language</label>
+        <select id="languageId" {...register("languageId")}>
+          <option value="">Select a language...</option>
+          {languages.map((lang) => (
+            <option key={lang.id} value={lang.id}>
+              {lang.name}
+            </option>
+          ))}
+        </select>
+        {errors.languageId && (
+          <span className="field-error">{errors.languageId.message}</span>
+        )}
+      </div>
+
+      <div className="form-group">
+        <label htmlFor="targetMinutes">Target in minutes</label>
+        <input
+          type="number"
+          id="targetMinutes"
+          {...register("targetMinutes")}
+        />
+        {errors.targetMinutes && (
+          <span className="field-error">{errors.targetMinutes.message}</span>
+        )}
+      </div>
+
+      <div className="form-actions">
+        <button type="button" onClick={onCancel} className="btn-secondary">
+          Cancel
+        </button>
+        <button type="submit" disabled={isPending}>
+          {isPending ? "Saving" : initialData ? "Update" : "Create"}
+        </button>
+      </div>
+    </form>
+  );
 }
 
 export default GoalForm;

@@ -136,14 +136,28 @@ function SessionsPage() {
         <div className="session-list">
           {sessions.content.map((s) => (
             <div key={s.id} className="session-card">
-              <span>{s.date}</span>
-              <span>
-                {s.languageName} · {s.skillName}
-              </span>
-              <span>{s.durationMinutes} min</span>
-              {s.notes && <p>{s.notes}</p>}
-              <button onClick={() => setEditingSession(s)}>Edit</button>
-              <button onClick={() => handleDelete(s.id)}>Delete</button>
+              <div className="session-info">
+                <span>{s.date}</span>
+                <span>
+                  {s.languageName} · {s.skillName}
+                </span>
+                <span>{s.durationMinutes} min</span>
+                {s.notes && <p>{s.notes}</p>}
+              </div>
+              <div className="session-actions">
+                <button
+                  onClick={() => setEditingSession(s)}
+                  className="btn-small"
+                >
+                  Edit
+                </button>
+                <button
+                  onClick={() => handleDelete(s.id)}
+                  className="btn-small btn-danger"
+                >
+                  Delete
+                </button>
+              </div>
             </div>
           ))}
         </div>

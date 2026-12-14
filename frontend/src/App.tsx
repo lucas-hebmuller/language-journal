@@ -5,6 +5,8 @@ import DashboardPage from "./pages/DashboardPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import LanguagesPage from "./pages/LanguagesPage";
 import ProtectedRoute from "./components/ProtectedRoute";
+import GoalsPage from "./pages/GoalsPage";
+import SessionsPage from "./pages/SessionsPage";
 
 function App() {
   return (
@@ -24,10 +26,26 @@ function App() {
         }
       />
       <Route
+        path="/sessions"
+        element={
+          <ProtectedRoute>
+            <SessionsPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
         path="/languages"
         element={
           <ProtectedRoute>
             <LanguagesPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/goals"
+        element={
+          <ProtectedRoute>
+            <GoalsPage />
           </ProtectedRoute>
         }
       />

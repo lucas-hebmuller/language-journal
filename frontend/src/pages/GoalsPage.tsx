@@ -53,15 +53,42 @@ function GoalsPage() {
 
       {goals && goals.length > 0 ? (
         <div className="goal-list">
-            {goals.map((goal) = > (
-                
-            ))
-
-            }
+          {goals.map((goal) => (
+            <div key={goal.id} className="goal-card">
+              <div className="goal-info">
+                <span>{goal.languageName}</span>
+                <span>{goal.targetMinutes} min/week</span>
+              </div>
+              <div className="goal-actions">
+                <button
+                  onClick={() => setEditingGoal(goal)}
+                  className="btn-small"
+                >
+                  Edit
+                </button>
+                <button
+                  onClick={() => handleDelete(goal.id)}
+                  className="btn-small btn-danger"
+                >
+                  Delete
+                </button>
+              </div>
+            </div>
+          ))}
         </div>
-      )
+      ) : (
+        <p>No goals yet. Add your first one!</p>
+      )}
 
-      }
+      {editingGoal && (
+        <GoalForm
+          onSubmit={handleSave}
+          onCancel={() => setEditingGoal(null)}
+          initialData={editingGoal}
+          isPending={upsertMutation.isPending}
+          languages={languages ?? []}
+        />
+      )}
     </div>
   );
 }

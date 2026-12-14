@@ -18,6 +18,8 @@ function Navbar() {
         </h1>
         <Link to="/">Dashboard</Link>
         <Link to="/languages">Languages</Link>
+        <Link to="/sessions">Sessions</Link>
+        <Link to="/goals">Goals</Link>
       </div>
       <div>
         <button onClick={handleLogout}>Logout</button>

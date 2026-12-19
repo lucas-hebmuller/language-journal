@@ -15,7 +15,9 @@ export const getDashboardSummary =
 export const getSkillBreakdown = async (): Promise<
   SkillBreakdownResponse[]
 > => {
-  const response = await API.get<SkillBreakdownResponse[]>("/dashboard/by-skill");
+  const response = await API.get<SkillBreakdownResponse[]>(
+    "/dashboard/by-skill",
+  );
   return response.data;
 };
 
@@ -27,6 +29,8 @@ export const getTrend = async (): Promise<TrendResponse[]> => {
 export const getWeeklyProgress = async (): Promise<
   WeeklyProgressResponse[]
 > => {
-  const response = await API.get<WeeklyProgressResponse[]>("/dashboard/weekly-progress");
+  const response = await API.get<WeeklyProgressResponse[]>(
+    "/dashboard/weekly-progress",
+  );
   return response.data;
 };
